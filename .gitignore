@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+/data
+bin/
+legacy/
+web/dist/
+web/node_modules/
+__pycache__/
+*.log
+/AGENTS.md
+/scripts

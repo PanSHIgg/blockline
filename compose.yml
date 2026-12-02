@@ -1,0 +1,62 @@
+name: blockline
+
+x-app: &app
+  image: blockline:local
+  build:
+    context: .
+    args:
+      GOPROXY: ${GOPROXY:-https://proxy.golang.org,direct}
+  restart: "no"
+  depends_on:
+    db:
+      condition: service_healthy
+
+x-database-env: &database-env
+  PGHOST: db
+  PGPORT: "5432"
+  PGUSER: defi
+  PGDATABASE: defi
+  PGPASSWORD: ${POSTGRES_PASSWORD:?Run bash scripts/init-wsl.sh or set POSTGRES_PASSWORD in .env}
+  PGSSLMODE: disable
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: "no"
+    environment:
+      POSTGRES_USER: defi
+      POSTGRES_DB: defi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run bash scripts/init-wsl.sh or set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "defi", "-d", "defi"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  dashboard:
+    <<: *app
+    environment:
+      <<: *database-env
+      LISTEN_ADDR: ":18080"
+      GAS_RPC_URL: ${GAS_RPC_URL:-${ETH_RPC_URL:-https://mainnet.gateway.tenderly.co}}
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-18080}:18080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18080/api/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+  indexer:
+    <<: *app
+    profiles: ["indexer"]
+    command: ["-mode", "index"]
+    environment:
+      <<: *database-env
+      ETH_RPC_URL: ${ETH_RPC_URL:-}
+      START_BLOCK: ${START_BLOCK:-}
+
+volumes:
+  postgres-data:

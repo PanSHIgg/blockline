@@ -1,0 +1,150 @@
+{
+  "chain": {
+    "chainId": 1,
+    "startBlock": 0,
+    "initialLookbackBlocks": 500,
+    "confirmations": 12,
+    "batchSize": 8,
+    "pollIntervalSeconds": 15,
+    "requestTimeoutSeconds": 20,
+    "requestDelayMilliseconds": 80
+  },
+  "projects": [
+    {
+      "id": "usdt",
+      "name": "Tether USD",
+      "category": "stablecoin",
+      "color": "#26a17b",
+      "contracts": [
+        {
+          "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "kind": "erc20",
+          "label": "USDT token",
+          "symbol": "USDT",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "id": "usdc",
+      "name": "USD Coin",
+      "category": "stablecoin",
+      "color": "#2775ca",
+      "contracts": [
+        {
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "kind": "erc20",
+          "label": "USDC token",
+          "symbol": "USDC",
+          "decimals": 6
+        }
+      ]
+    },
+    {
+      "id": "uniswap",
+      "name": "Uniswap",
+      "category": "dex",
+      "color": "#ff007a",
+      "contracts": [
+        {
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "kind": "uniswap_v2_pool",
+          "label": "Uniswap V2 USDC/WETH",
+          "token0": {
+            "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "symbol": "USDC",
+            "decimals": 6
+          },
+          "token1": {
+            "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+            "symbol": "WETH",
+            "decimals": 18
+          }
+        },
+        {
+          "address": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+          "kind": "uniswap_v3_pool",
+          "label": "Uniswap V3 USDC/WETH 0.05%",
+          "token0": {
+            "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "symbol": "USDC",
+            "decimals": 6
+          },
+          "token1": {
+            "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+            "symbol": "WETH",
+            "decimals": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "aave",
+      "name": "Aave V3",
+      "category": "lending",
+      "color": "#b6509e",
+      "contracts": [
+        {
+          "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "kind": "aave_v3_pool",
+          "label": "Aave V3 Ethereum Pool"
+        }
+      ]
+    },
+    {
+      "id": "opensea",
+      "name": "OpenSea",
+      "category": "nft_marketplace",
+      "color": "#0086ff",
+      "contracts": [
+        {
+          "address": "0x0000000000000068F116a894984e2DB1123eB395",
+          "kind": "opensea_seaport",
+          "label": "Seaport 1.6"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "symbol": "USDC",
+      "decimals": 6
+    },
+    {
+      "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "symbol": "USDT",
+      "decimals": 6
+    },
+    {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "symbol": "WETH",
+      "decimals": 18
+    },
+    {
+      "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+      "symbol": "DAI",
+      "decimals": 18
+    },
+    {
+      "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+      "symbol": "WBTC",
+      "decimals": 8
+    },
+    {
+      "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+      "symbol": "AAVE",
+      "decimals": 18
+    },
+    {
+      "address": "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+      "symbol": "wstETH",
+      "decimals": 18
+    },
+    {
+      "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+      "symbol": "LINK",
+      "decimals": 18
+    }
+  ]
+}
